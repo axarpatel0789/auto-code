@@ -1,0 +1,35 @@
+/* src/app/shared/components/code-preview/code-preview.component.scss */
+.code-preview {
+  background: #1e1e1e;
+  border-radius: 8px;
+  overflow: hidden;
+  font-family: 'Fira Code', 'Courier New', monospace;
+
+  pre {
+    margin: 0;
+    padding: 20px;
+    overflow-x: auto;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  code {
+    color: #d4d4d4;
+    font-family: inherit;
+  }
+
+  /* Highlight.js theme for dark background */
+  :host ::ng-deep {
+    .hljs-keyword { color: #569cd6; }
+    .hljs-title { color: #dcdcaa; }
+    .hljs-string { color: #ce9178; }
+    .hljs-comment { color: #6a9955; }
+    .hljs-number { color: #b5cea8; }
+    .hljs-function { color: #dcdcaa; }
+    .hljs-params { color: #d4d4d4; }
+    .hljs-tag { color: #569cd6; }
+    .hljs-attr { color: #9cdcfe; }
+    .hljs-name { color: #f44747; }
+    .hljs-built_in { color: #4ec9b0; }
+  }
+}

@@ -1,0 +1,73 @@
+<p>contact works!</p>
+
+<div class="test-buttons">
+  <h3>🧪 Test Error Handling</h3>
+  <button (click)="triggerTestError()" class="test-btn error">
+    Trigger Runtime Error
+  </button>
+  <button (click)="triggerHttpError()" class="test-btn http">
+    Trigger HTTP Error
+  </button>
+  <button (click)="triggerAsyncError()" class="test-btn async">
+    Trigger Async Error
+  </button>
+</div>
+
+<div class="users-list">
+  <h3>Users:</h3>
+  <ng-container *ngFor="let h of users">
+    <div class="user-card">
+      <span class="name">{{h.name}}</span>
+      <span class="email">{{h.email}}</span>
+    </div>
+  </ng-container>
+</div>
+
+<style>
+.test-buttons {
+  margin: 20px;
+  padding: 20px;
+  background: #f5f5f5;
+  border-radius: 10px;
+}
+.test-buttons h3 {
+  margin-top: 0;
+}
+.test-btn {
+  margin: 5px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+.test-btn.error {
+  background: #ff5252;
+  color: white;
+}
+.test-btn.http {
+  background: #ff9800;
+  color: white;
+}
+.test-btn.async {
+  background: #9c27b0;
+  color: white;
+}
+.test-btn:hover {
+  transform: scale(1.05);
+}
+.users-list {
+  margin: 20px;
+}
+.user-card {
+  padding: 10px;
+  background: #e3f2fd;
+  margin: 5px 0;
+  border-radius: 5px;
+}
+.name {
+  font-weight: bold;
+  margin-right: 10px;
+}
+</style>

@@ -1,0 +1,115 @@
+/* src/app/app.component.scss */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  .app-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+
+    h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    .controls {
+      display: flex;
+      gap: 15px;
+
+      button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+
+        &.ai-btn {
+          background: #4caf50;
+          color: white;
+
+          &:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+          }
+        }
+
+        &.error-btn {
+          background: #ff9800;
+          color: white;
+
+          &:hover {
+            background: #f57c00;
+            transform: translateY(-2px);
+          }
+        }
+      }
+    }
+  }
+
+  .app-main {
+    flex: 1;
+    position: relative;
+  }
+
+  .ai-overlay, .error-overlay {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    bottom: 80px;
+    left: 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    overflow: auto;
+    
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: #f5f5f5;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      cursor: pointer;
+      z-index: 1001;
+
+      &:hover {
+        background: #e0e0e0;
+      }
+    }
+  }
+
+  .error-overlay {
+    left: auto;
+    width: 400px;
+    max-width: 90vw;
+  }
+
+  .app-footer {
+    background: #f5f5f5;
+    padding: 20px;
+    text-align: center;
+    color: #666;
+    border-top: 1px solid #e0e0e0;
+
+    p {
+      margin: 0 0 5px 0;
+      font-weight: 500;
+    }
+
+    small {
+      font-size: 0.85rem;
+      color: #999;
+    }
+  }
+}

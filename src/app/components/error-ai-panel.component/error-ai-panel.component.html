@@ -1,0 +1,71 @@
+<div class="error-panel-container">
+  <!-- Toggle Button -->
+  <button 
+    class="error-toggle-btn" 
+    (click)="togglePanel()"
+    [class.has-errors]="getUnresolvedCount() > 0">
+    <span class="error-icon">⚠️</span>
+    <span class="error-count" *ngIf="getUnresolvedCount() > 0">{{ getUnresolvedCount() }}</span>
+    <span class="toggle-text">{{ isVisible ? 'Hide' : 'Show' }} Errors</span>
+  </button>
+
+  <!-- Error Panel -->
+  <div class="error-panel" *ngIf="isVisible">
+    <div class="error-panel-header">
+      <h3>🛠️ Error Solutions</h3>
+      <div class="header-actions">
+        <button class="clear-btn" (click)="clearAllErrors()" *ngIf="errors.length > 0">
+          Clear All
+        </button>
+        <button class="close-btn" (click)="togglePanel()">×</button>
+      </div>
+    </div>
+
+    <!-- No Errors State -->
+    <div class="no-errors" *ngIf="errors.length === 0">
+      <span class="success-icon">✅</span>
+      <p>No errors detected! Your application is running smoothly.</p>
+    </div>
+
+    <!-- Errors List -->
+    <div class="errors-list" *ngIf="errors.length > 0">
+      <div 
+        class="error-card" 
+        *ngFor="let error of errors" 
+        [class.resolved]="error.resolved">
+        
+        <div class="error-header">
+          <span class="error-timestamp">{{ error.timestamp | date:'short' }}</span>
+          <span class="error-context">{{ error.context }}</span>
+          <span 
+            class="status-badge" 
+            [class.resolved]="error.resolved">
+            {{ error.resolved ? 'Resolved' : 'Active' }}
+          </span>
+        </div>
+
+        <div class="error-message">
+          {{ error.message }}
+        </div>
+
+        <div class="ai-solution" *ngIf="error.aiSolution">
+          <div class="solution-header">
+            <span class="ai-icon">🤖</span>
+            <span>AI Solution</span>
+          </div>
+          <div class="solution-content">
+            {{ error.aiSolution }}
+          </div>
+        </div>
+
+        <div class="error-actions" *ngIf="!error.resolved">
+          <button 
+            class="resolve-btn" 
+            (click)="markAsResolved(error.id)">
+            ✓ Mark Resolved
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

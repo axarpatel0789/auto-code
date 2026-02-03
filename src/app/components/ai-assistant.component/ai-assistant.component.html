@@ -1,0 +1,132 @@
+<!-- src/app/ai/components/ai-assistant/ai-assistant.component.html -->
+<div class="ai-assistant">
+  <header class="assistant-header">
+    <h1>🤖 Angular AI Code Assistant</h1>
+    <div class="stats">
+      <span>Generations: {{ generationCount() }}</span>
+      <span *ngIf="lastGenerated()">Last: {{ lastGenerated() | date:'short' }}</span>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button 
+      [class.active]="activeTab() === 'component'" 
+      (click)="activeTab.set('component')">
+      🧩 Component
+    </button>
+    <button 
+      [class.active]="activeTab() === 'service'" 
+      (click)="activeTab.set('service')">
+      ⚙️ Service
+    </button>
+    <button 
+      [class.active]="activeTab() === 'module'" 
+      (click)="activeTab.set('module')">
+      📦 Module
+    </button>
+  </div>
+
+  <!-- Component Generator -->
+  <div *ngIf="activeTab() === 'component'" class="generator-section">
+    <div class="form-group">
+      <label>Component Name</label>
+      <input 
+        type="text" 
+        [ngModel]="componentName()" 
+        (ngModelChange)="componentName.set($event)"
+        placeholder="e.g., UserProfile, ProductList"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Description / Requirements</label>
+      <textarea 
+        rows="4"
+        [ngModel]="componentDescription()" 
+        (ngModelChange)="componentDescription.set($event)"
+        placeholder="Describe what the component should do..."
+      ></textarea>
+    </div>
+
+    <button 
+      class="generate-btn"
+      [disabled]="generating() || !componentName()"
+      (click)="generateComponent()">
+      {{ generating() ? 'Generating...' : '✨ Generate Component' }}
+    </button>
+  </div>
+
+  <!-- Service Generator -->
+  <div *ngIf="activeTab() === 'service'" class="generator-section">
+    <div class="form-group">
+      <label>Service Name</label>
+      <input 
+        type="text" 
+        [ngModel]="serviceName()" 
+        (ngModelChange)="serviceName.set($event)"
+        placeholder="e.g., UserService, ApiService"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Methods</label>
+      <div class="method-input">
+        <input 
+          type="text" 
+          [ngModel]="serviceMethodInput()" 
+          (ngModelChange)="serviceMethodInput.set($event)"
+          placeholder="Add method name"
+          (keyup.enter)="addServiceMethod()"
+        />
+        <button (click)="addServiceMethod()">Add</button>
+      </div>
+      
+      <div class="method-list">
+        <div *ngFor="let method of serviceMethods(); let i = index" class="method-tag">
+          {{ method }}
+          <button (click)="removeServiceMethod(i)">×</button>
+        </div>
+      </div>
+    </div>
+
+    <button 
+      class="generate-btn"
+      [disabled]="generating() || !serviceName()"
+      (click)="generateService()">
+      {{ generating() ? 'Generating...' : '⚙️ Generate Service' }}
+    </button>
+  </div>
+
+  <!-- Generated Code Preview -->
+  <div *ngIf="codePreview()" class="code-preview-section">
+    <div class="preview-header">
+      <h3>Generated Code</h3>
+      <div class="actions">
+        <button (click)="copyToClipboard()">📋 Copy</button>
+        <button (click)="downloadCode()">💾 Download</button>
+      </div>
+    </div>
+    
+    <app-code-preview [code]="codePreview()"></app-code-preview>
+  </div>
+
+  <!-- Generated Component Details -->
+  <div *ngIf="generatedCode()" class="generated-details">
+    <div *ngIf="generatedCode().explanation" class="explanation">
+      <h4>Explanation:</h4>
+      <p>{{ generatedCode().explanation }}</p>
+    </div>
+    
+    <div class="code-tabs">
+      <div class="tab" (click)="codePreview.set(generatedCode().component)">
+        TypeScript
+      </div>
+      <div class="tab" (click)="codePreview.set(generatedCode().template)">
+        HTML
+      </div>
+      <div class="tab" (click)="codePreview.set(generatedCode().styles)">
+        SCSS
+      </div>
+    </div>
+  </div>
+</div>
